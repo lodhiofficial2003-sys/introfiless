@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachin - Software Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght=400;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styling */
+        :root {
+            --primary-color: #3498db; /* A vibrant blue */
+            --secondary-color: #2c3e50; /* Dark blue/grey for text */
+            --accent-color: #e74c3c; /* Red for highlights */
+            --background-color: #ecf0f1; /* Light grey */
+            --card-background: #ffffff; /* White for cards */
+            --text-color: #34495e; /* Darker text */
+            --light-text-color: #7f8c8d; /* Lighter text for details */
+            --border-color: #bdc3c7; /* Light grey border */
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* Header */
+        header {
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; /* Makes it circular */
+            object-fit: cover; /* Ensures the image covers the area without distortion */
+            border: 5px solid var(--primary-color);
+            margin-bottom: 20px;
+            box-shadow: 0 0 0 8px rgba(52, 152, 219, 0.3); /* Soft glow effect */
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3em;
+            letter-spacing: 1.5px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            padding: 0;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+
+        nav ul li {
+            flex-grow: 1; /* Distributes items evenly */
+            text-align: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            transition: background-color 0.3s ease;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover, nav a:focus {
+            background-color: #2980b9; /* Darker primary color on hover */
+        }
+
+        /* Main Content - Cards */
+        main .container {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-background);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            font-family: 'Montserrat', sans-serif;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            font-size: 2.2em;
+        }
+
+        .card h2 .icon {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            margin-right: 15px;
+            box-shadow: 0 0 0 5px rgba(52, 152, 219, 0.2); /* Soft glow */
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 18px 18px;
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-color);
+        }
+
+        .card ul li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Specific card details */
+        .job-item, .edu-item, .cert-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .job-item:last-child, .edu-item:last-child, .cert-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .job-item h3, .edu-item h3, .cert-item h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+            font-size: 1.3em;
+        }
+
+        .company, .institution, .issuer {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .duration, .date {
+            font-style: italic;
+            color: var(--light-text-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Contact Section Specifics */
+        #contact-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #contact-info ul li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-left: 0; /* Override default list item padding */
+        }
+
+        #contact-info ul li::before {
+            content: none; /* Remove default bullet */
+        }
+
+        #contact-info ul li .contact-icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0; /* Prevent icon from shrinking */
+        }
+
+        #contact-info ul li .contact-icon svg {
+            fill: white;
+            width: 16px;
+            height: 16px;
+        }
+
+        #contact-info ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        #contact-info ul li a:hover {
+            color: var(--primary-color);
+        }
+
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-size: 0.9em;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+
+            .card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            .card h2 {
+                font-size: 1.8em;
+            }
+
+            .card h3 {
+                font-size: 1.3em;
+            }
+
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* Placeholder icons - using SVG data URI for internal CSS */
+        #about h2 .icon { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>'); }
+        #skills h2 .icon { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2L1 21h22L12 2zm0 3.99L18.01 19H5.99L12 3.99zM13 14h-2v-4h2v4zm0 2h-2v2h2v-2z"/></svg>'); }
+        #experience h2 .icon { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6-2h-4v2h4V4z"/></svg>'); }
+        #education h2 .icon { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>'); }
+        #certificates h2 .icon { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'); }
+        #interests h2 .icon { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>'); }
+        #contact-info h2 .icon { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="sachin.jpg" alt="Sachin's Profile Picture" class="profile-pic">
+            <h1>Sachin Lodhi</h1>
+            <p>B.Voc Software Development Student | Enthusiastic about AI Tools & Software Development</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#interests">Interests</a></li>
+                <li><a href="#contact-info">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="about" class="card">
+            <h2><i class="icon"></i> About Me</h2>
+            <p>I am a B.Voc Software Development student currently in my 3rd semester with over 1 year of experience in web development. I specialize in building scalable applications, leveraging AI tools, and exploring Artificial Intelligence to deliver smart and practical solutions. My passion lies in combining traditional software development practices with cutting-edge AI technologies to create innovative and efficient solutions.</p>
+            <p><strong>Years of Web Development Experience:</strong> 1 years</p>
+            <p><strong>Current Focus:</strong> AI integration in software development</p>
+            <p><strong>Career Goal:</strong> To become a proficient software developer specializing in AI-driven solutions</p>
+        </section>
+
+        <section id="skills" class="card">
+            <h2><i class="icon"></i> Skills</h2>
+            <h3>Technical Skills</h3>
+            <ul>
+                <li><strong>Programming Languages:</strong> C++, SQL</li>
+                <li><strong>Web Development:</strong> HTML, CSS</li>
+                <li><strong>Specializations:</strong> AI Tools Integration, Software Development, Web Application Development</li>
+                <li><strong>Database Management:</strong> SQL</li>
+            </ul>
+            <h3>Soft Skills</h3>
+            <ul>
+                <li>Effective Communication</li>
+                <li>Team Collaboration</li>
+                <li>Problem Solving</li>
+                <li>Leadership</li>
+                <li>Adaptability</li>
+                <li>Critical Thinking</li>
+            </ul>
+        </section>
+
+        <section id="experience" class="card">
+            <h2><i class="icon"></i> Experience</h2>
+            <div class="job-item">
+                <h3>AI Tools & Product Research Specialist Intern</h3>
+                <p class="company">Sindoor High Level, Indira Gandhi National Tribal University (IGNTU)</p>
+                <p class="duration">June 5, 2025 - July 15, 2025</p>
+                <ul>
+                    <li>Successfully completed a comprehensive internship focusing on AI tools and product research.</li>
+                    <li>Gained hands-on experience in practical software development projects.</li>
+                    <li>Applied knowledge of AI tools to solve real-world problems.</li>
+                    <li>Collaborated with team members on various development initiatives.</li>
+                    <li>Enhanced understanding of AI integration in software solutions.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education" class="card">
+            <h2><i class="icon"></i> Education</h2>
+            <div class="edu-item">
+                <h3>Bachelor of Vocation (B.Voc) in Software Development</h3>
+                <p class="institution">Indira Gandhi National Tribal University (IGNTU), Amarkantak</p>
+                <p class="duration">2024 - 2027 (Expected)</p>
+                <p>Currently in 3rd Semester</p>
+            </div>
+            <div class="edu-item">
+                <h3>Higher Secondary Education (12th)</h3>
+                <p class="institution">Madhya Pradesh Board of Secondary Education, Bhopal</p>
+                <p class="duration">Completed</p>
+            </div>
+        </section>
+
+        <section id="certificates" class="card">
+            <h2><i class="icon"></i> Certificates & Achievements</h2>
+            <div class="cert-item">
+                <h3>Internship Completion Certificate</h3>
+                <p class="issuer">Sindoor High Level, Indira Gandhi National Tribal University (IGNTU)</p>
+                <p class="date">Issued: July 2025</p>
+                <p>Successfully completed internship as an AI Tools & Product Research Specialist, gaining extensive hands-on experience in:</p>
+                <ul>
+                    <li>AI Tools Implementation and Integration</li>
+                    <li>Product Research and Analysis</li>
+                    <li>Software Development Best Practices</li>
+                    <li>Practical Application of Development Concepts</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="interests" class="card">
+            <h2><i class="icon"></i> Professional Interests</h2>
+            <ul>
+                <li>Artificial Intelligence and Machine Learning</li>
+                <li>Web Application Development</li>
+                <li>AI-Powered Software Solutions</li>
+                <li>Scalable System Architecture</li>
+                <li>Emerging Technology Trends</li>
+            </ul>
+        </section>
+
+        <section id="contact-info" class="card">
+            <h2><i class="icon"></i> Contact Information</h2>
+            <ul>
+                <li>
+                    <span class="contact-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </span>
+                    Email: <a href="mailto:slodhi84502@gmail.com">slodhi84502@gmail.com</a>
+                </li>
+                <li>
+                    <span class="contact-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.32.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.76-.24 1.02l-2.2 2.2z"/></svg>
+                    </span>
+                    Mobile: <a href="tel:+919770304683">+91 9770304683</a>
+                </li>
+                <li>
+                    <span class="contact-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-5 13h-2.5V9H11v7h-.5a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5h.5V9a1 1 0 0 1 1-1h1v1h-1a.5.5 0 0 0-.5.5v3.5h.5a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5zm4 0h-2.5V9H15v7h-.5a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5h.5V9a1 1 0 0 1 1-1h1v1h-1a.5.5 0 0 0-.5.5v3.5h.5a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5zM8 8.5v-1a.5.5 0 0 1 .5-.5h1.5A1.5 1.5 0 0 1 11 8.5V11a.5.5 0 0 1-.5.5h-2A1.5 1.5 0 0 1 7 10.5V9a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 0 .5-.5V8a.5.5 0 0 0-.5-.5h-1.5z"/></svg>
+                    </span>
+                    LinkedIn: <a href="https://www.linkedin.com/in/sachin-lodhi-947790281" target="_blank">linkedin.com/in/sachin-lodhi-947790281</a>
+                </li>
+                <li>
+                    <span class="contact-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </span>
+                    Location: Katni-Jabalpur, Madhya Pradesh, India
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sachin. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
